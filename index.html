@@ -1,109 +1,196 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" class="lb"><head><meta charset="utf-8"><meta name="theme-color" content="#070B14">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EduSolar Offline</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<title>EduSolar Offline</title><link rel="icon" href="data:,">
 <style>
-:root{--bg:#F6F8F7;--card:#fff;--ink:#1B2430;--mute:#5B6773;--line:#D9E0DD;--sun:#F2B33D;--leaf:#2E7D5B;--navy:#243447;--bad:#B3402F;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A22;--card:#1B2530;--ink:#EAF0EE;--mute:#9AA8B2;--line:#2C3A46;--navy:#EAF0EE;--leaf:#5CC596;--bad:#F08A78}}
-:root[data-theme="dark"]{--bg:#121A22;--card:#1B2530;--ink:#EAF0EE;--mute:#9AA8B2;--line:#2C3A46;--navy:#EAF0EE;--leaf:#5CC596;--bad:#F08A78}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
-h1{font-size:30px;line-height:1.15;margin:4px 0 6px;color:var(--navy)}h2{font-size:21px;margin:0 0 8px;color:var(--navy)}
+:root{--bg:#070B14;--card:rgba(10,14,28,.58);--ink:#EEF2F7;--mute:#9BA7B8;--line:rgba(255,255,255,.13);--sun:#FFB547;--ember:#FF6B3D;--leaf:#4FE3B0;--bad:#FF7A66;--serif:Georgia,"Iowan Old Style","Times New Roman",serif;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:40;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lb::before,.lb::after,.cut::before,.cut::after{content:"";position:fixed;left:0;right:0;height:16vh;background:#000;z-index:50;pointer-events:none;transform:scaleY(0);animation:lb 1.9s .3s cubic-bezier(.7,0,.2,1) both}
+.lb::before{top:0;transform-origin:top}.lb::after{bottom:0;transform-origin:bottom}
+@keyframes lb{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes rise{from{transform:translate(-50%,200px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ttl{from{opacity:0;letter-spacing:.3em;filter:blur(10px)}}
+@keyframes tw{50%{opacity:.4}}
+.hero{position:relative;min-height:84svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 40px) 20px 150px;background:linear-gradient(180deg,#04060C 0%,#0B1228 45%,#2B1A3F 72%,#8A3E3A 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fff,transparent),radial-gradient(1px 1px at 72% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 22%,#fff,transparent),radial-gradient(1px 1px at 20% 80%,#fff,transparent);animation:tw 5s infinite}
+.rays{position:absolute;left:50%;bottom:-340px;width:760px;height:760px;margin-left:-380px;border-radius:50%;background:repeating-conic-gradient(rgba(255,190,90,.16) 0 5deg,transparent 5deg 16deg);-webkit-mask:radial-gradient(circle,#000 15%,transparent 68%);mask:radial-gradient(circle,#000 15%,transparent 68%);animation:spin 140s linear infinite}
+.sunball{position:absolute;left:50%;bottom:-110px;width:280px;height:280px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 50% 35%,#FFF0B8,#FFB547 45%,#FF6B3D 85%);box-shadow:0 0 70px 28px rgba(255,150,60,.5),0 0 220px 90px rgba(255,107,61,.28);animation:rise 2.6s .5s cubic-bezier(.2,.7,.2,1) both}
+.hz{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.hin{position:relative;z-index:2;max-width:640px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun);background:rgba(0,0,0,.3);animation:up 1s 1.2s both}
+h1{font:400 clamp(52px,16vw,96px)/1 var(--serif);margin:18px 0 12px;letter-spacing:-.02em;animation:ttl 1.8s .9s cubic-bezier(.2,.7,.2,1) both}
+h1 em{font-style:italic;background:linear-gradient(90deg,#FFD27A,#FF7A45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font:italic 21px/1.4 var(--serif);margin:0 0 22px;text-shadow:0 2px 18px #000;animation:up 1s 1.6s both}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:0 0 24px;font-size:13px;color:var(--mute);animation:up 1s 1.9s both}.stats b{display:block;font:400 20px var(--serif);color:var(--ink)}
+.hin .btn{display:inline-block;text-decoration:none;animation:up 1s 2.1s both}
+main{position:relative;z-index:2;max-width:680px;margin:-60px auto 0;padding:0 16px 48px}
+h2{font:400 28px/1.2 var(--serif);margin:0 0 8px}h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:22px 0 4px;color:var(--sun)}
 p{margin:0 0 10px}.mute{color:var(--mute);font-size:15px}
-.sun{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.sun i{width:34px;height:34px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px rgba(242,179,61,.25)}
-.status{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--leaf);border-radius:10px;padding:8px 12px;margin:12px 0;font-size:15px}
-nav{display:flex;gap:6px;overflow-x:auto;margin:14px 0}
-nav button{flex:1;min-width:84px;padding:10px 8px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-section{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-section.on{display:block}
-details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
-summary{font-weight:700;cursor:pointer}
-.fig{background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px;margin:8px 0;font-size:14px}
-body.low .fig{display:none}
-.btn{background:var(--navy);color:var(--bg);border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
-.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.opt.ok{border-color:var(--leaf);background:rgba(46,125,91,.15)}.opt.no{border-color:var(--bad);background:rgba(179,64,47,.12)}
-label{display:block;font-weight:700;margin-top:10px}
-input[type=number]{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.res div{border-left:4px solid var(--sun);padding:4px 10px}.res b{display:block;font-size:24px;color:var(--leaf)}
-.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 12px}.bar span{display:block;height:100%;background:var(--leaf);width:0}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-</style></head><body><main>
-<div class="sun"><i aria-hidden="true"></i><span class="mute">SDG 4: Quality Education</span></div>
-<h1>EduSolar Offline</h1>
-<p class="mute">Lessons, quizzes and progress that keep working without internet, on a solar-charged phone or tablet.</p>
-<div class="status"><span id="net">Checking connection…</span><label style="margin:0;font-weight:400"><input type="checkbox" id="low"> Low-data mode</label></div>
-<nav role="tablist"><button role="tab" data-t="learn" aria-selected="true">Lessons</button><button role="tab" data-t="quiz" aria-selected="false">Quiz</button><button role="tab" data-t="prog" aria-selected="false">Progress</button><button role="tab" data-t="impact" aria-selected="false">Impact</button></nav>
-
-<section id="learn" class="on"><h2>Lesson pack</h2><p class="mute">Open a lesson to mark it as read.</p><div id="lessons"></div></section>
-
-<section id="quiz"><h2 id="qh">Quiz</h2><div id="qbody"></div></section>
-
-<section id="prog"><h2>Your progress</h2>
-<p>Lessons read: <b id="pl">0</b> of 3</p><div class="bar"><span id="bl"></span></div>
-<p>Best quiz score: <b id="pq">none yet</b></p><div class="bar"><span id="bq"></span></div>
-<p class="mute">Saved on this device only, so it works with no internet.</p>
-<div class="row"><button class="btn ghost" id="reset">Reset progress</button></div></section>
-
-<section id="impact"><h2>Impact calculator</h2>
-<p class="mute">Compares streaming video lessons with one offline lesson pack. Values are estimates; change them to match your school.</p>
-<label for="n">Students</label><input type="number" id="n" value="40" min="1">
-<label for="h">Learning hours per student per week</label><input type="number" id="h" value="5" min="1">
-<label for="gb">Video data per hour (GB)</label><input type="number" id="gb" value="0.5" step="0.1" min="0.1">
-<label for="co">CO₂e per GB transferred (g)</label><input type="number" id="co" value="55" min="1">
-<div class="res"><div><b id="r1">–</b>data saved per year</div><div><b id="r2">–</b>CO₂e avoided per year</div></div>
-<p class="mute" style="margin-top:12px">Assumes a 36-week school year and a one-time 0.05 GB lesson pack per student.</p></section>
-</main>
+.status{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;margin:0 0 12px;font-size:14px;backdrop-filter:blur(10px)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding:6px;border:1px solid var(--line);border-radius:18px;background:rgba(7,11,20,.82);backdrop-filter:blur(12px)}
+nav button{flex:1;min-width:76px;padding:10px 6px;border:0;background:transparent;color:var(--mute);border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:.25s}
+nav button[aria-selected="true"]{background:linear-gradient(135deg,#FFC65A,#FF8A3D);color:#1A0F05}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(10px)}section.on{display:block;animation:up .55s both}
+details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer}
+.btn{background:linear-gradient(135deg,#FFC65A,#FF8A3D);color:#1A0F05;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;margin:4px 6px 4px 0;box-shadow:0 8px 26px rgba(255,138,61,.3);transition:transform .2s}.btn:active{transform:scale(.97)}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;cursor:pointer;transition:.2s}.opt:hover:not(:disabled){border-color:var(--sun);background:rgba(255,181,69,.08)}
+.opt.ok{border-color:var(--leaf);background:rgba(79,227,176,.15);color:var(--ink)}.opt.no{border-color:var(--bad);background:rgba(255,122,102,.14);color:var(--ink)}
+label{display:block;font-weight:600;margin-top:12px}
+input[type=number],input[type=text],textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);color:var(--ink);font:inherit}textarea{min-height:90px;font-size:13px}
+.bar{height:10px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin:4px 0 12px}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--sun));transition:width .6s}.bar.w span{background:var(--bad)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.res div{border-left:3px solid var(--sun);padding:4px 12px}.res b{display:block;font:400 28px var(--serif);color:var(--sun)}
+.call{border-left:3px solid var(--sun);background:rgba(255,181,69,.08);padding:12px 14px;border-radius:12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line)}
+.pals{position:absolute;left:0;right:0;bottom:44px;z-index:3;display:flex;justify-content:space-between;padding:0 6%;pointer-events:none}
+.pal{animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}.pals .pal:last-child{animation-delay:-1.4s}.ant{animation:tw 1.6s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.ey{transform-box:fill-box;transform-origin:center;animation:bl 4.2s infinite}@keyframes bl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#mas{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:30;display:flex;align-items:flex-end;gap:6px;pointer-events:none;animation:up 1s 3s both}
+#sur{pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;flex:none;filter:drop-shadow(0 6px 14px rgba(255,138,61,.5))}#sur svg{animation:bob 3s ease-in-out infinite}
+#sur.jump{animation:jump .6s}@keyframes jump{30%{transform:translateY(-18px) scale(1.08)}60%{transform:translateY(0) scale(.96)}}
+.rr{transform-origin:50px 50px;animation:spin 14s linear infinite}.mo{opacity:0}.m-happy .mh,.m-sad .ms,.m-wow .mw{opacity:1}
+#bub{position:relative;pointer-events:auto;background:#FFF8E8;color:#1A0F05;font-weight:600;font-size:15px;line-height:1.35;padding:10px 14px;border-radius:16px;max-width:min(250px,62vw);margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:.3s}
+#bub::before{content:"";position:absolute;left:-7px;bottom:14px;border:7px solid transparent;border-left:0;border-right-color:#FFF8E8}
+#bub.pop{animation:pp .4s cubic-bezier(.3,1.6,.5,1)}@keyframes pp{from{transform:scale(.6);opacity:0}}#bub.off{opacity:0;transform:scale(.85);pointer-events:none}
+.hint{animation:hp 1.1s infinite}@keyframes hp{0%,100%{box-shadow:0 0 0 0 rgba(255,181,69,.95)}50%{box-shadow:0 0 0 9px rgba(255,181,69,0)}}summary.hint,input.hint{border-radius:10px}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#sky .stars{position:absolute;inset:0;opacity:calc(1 - var(--p,0)*.75);animation:tw 5s infinite;background:radial-gradient(1.5px 1.5px at 8% 12%,#fff,transparent),radial-gradient(1px 1px at 22% 38%,#fff,transparent),radial-gradient(1.5px 1.5px at 35% 8%,#fff,transparent),radial-gradient(1px 1px at 47% 52%,#fff,transparent),radial-gradient(1.5px 1.5px at 61% 22%,#fff,transparent),radial-gradient(1px 1px at 74% 64%,#fff,transparent),radial-gradient(1.5px 1.5px at 86% 14%,#fff,transparent),radial-gradient(1px 1px at 93% 46%,#fff,transparent),radial-gradient(1px 1px at 14% 72%,#fff,transparent),radial-gradient(1.5px 1.5px at 56% 84%,#fff,transparent)}
+#sky .dawn{position:absolute;inset:0;opacity:calc(var(--p,0)*.95);background:linear-gradient(180deg,transparent 22%,rgba(43,26,63,.85) 66%,rgba(138,62,58,.9) 100%)}
+#sky .sun2{position:absolute;inset:0;opacity:calc(.1 + var(--p,0)*.5);transform:translateY(calc(var(--p,0)*-110px))}
+.hero{-webkit-mask:linear-gradient(#000 52%,transparent);mask:linear-gradient(#000 52%,transparent)}.hz{display:none}
+.hin{transform:translateY(calc(var(--p,0)*26px));opacity:calc(1 - var(--p,0)*1.25)}
+.cut::before,.cut::after{height:12vh;animation:cutk .8s cubic-bezier(.7,0,.2,1) both}.cut::before{top:0;transform-origin:top}.cut::after{bottom:0;transform-origin:bottom}
+@keyframes cutk{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .2s,transform .2s}
+.rv.in{opacity:1;transform:none;transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+main{padding-bottom:130px}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}#sky .sun2,.hin{transform:none!important}}
+</style></head><body><div id="sky" aria-hidden="true"><div class="stars"></div><div class="dawn"></div><div class="sun2"><div class="rays"></div><div class="sunball"></div></div></div><header class="hero"><div class="rays"></div><div class="sunball"></div><div class="hz"></div><div class="pals"><svg class="pal" viewBox="0 0 60 80" width="58" height="77" aria-hidden="true"><line x1="30" y1="4" x2="30" y2="14" stroke="#9FC4FF" stroke-width="3"/><circle class="ant" cx="30" cy="5" r="4" fill="#FF6B3D"/><rect x="9" y="14" width="42" height="30" rx="10" fill="#8EC0FF" stroke="#3B6FC4" stroke-width="3"/><circle class="ey" cx="22" cy="28" r="4.5" fill="#12305F"/><circle class="ey" cx="38" cy="28" r="4.5" fill="#12305F"/><path d="M23 37Q30 42 37 37" fill="none" stroke="#12305F" stroke-width="2.5" stroke-linecap="round"/><rect x="14" y="48" width="32" height="24" rx="7" fill="#4F8BE0" stroke="#3B6FC4" stroke-width="3"/><circle cx="30" cy="60" r="4" fill="#FFC65A"/></svg><svg class="pal" viewBox="0 0 60 80" width="58" height="77" aria-hidden="true"><path d="M30 46V30" stroke="#2E9E6B" stroke-width="4" stroke-linecap="round"/><path d="M30 34C14 34 8 20 10 10c14 0 22 8 20 24z" fill="#4FE3B0" stroke="#1E8F63" stroke-width="2.5"/><path d="M30 28C44 28 52 16 50 6c-14 2-22 10-20 22z" fill="#7DF0C4" stroke="#1E8F63" stroke-width="2.5"/><path d="M14 46h32l-5 26H19z" fill="#E0793F" stroke="#A9501F" stroke-width="3" stroke-linejoin="round"/><circle class="ey" cx="24" cy="56" r="3" fill="#2A1608"/><circle class="ey" cx="36" cy="56" r="3" fill="#2A1608"/><path d="M25 63Q30 67 35 63" fill="none" stroke="#2A1608" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="hin"><span class="chip">SDG 4 · Quality Education</span><h1>Edu<em>Solar</em></h1><p class="tag">Learn anywhere. No internet. No limits.</p><div class="stats"><span><b>18</b>NCERT chapters</span><span><b>6–8</b>Maths · Science · SST</span><span><b>0 MB</b>data needed</span></div><a class="btn" href="#nv">Start learning ↓</a></div></header><main>
+<div class="status"><span id="net"></span><span id="sz" class="mute"></span></div>
+<nav id="nv" role="tablist"><button data-t="learn" aria-selected="true">Learn</button><button data-t="prac" aria-selected="false">Practice</button><button data-t="game" aria-selected="false">Game</button><button data-t="prog" aria-selected="false">Progress</button><button data-t="teach" aria-selected="false">Teacher</button><button data-t="imp" aria-selected="false">Impact</button></nav>
+<section id="learn" class="on"></section><section id="prac"></section><section id="prog"></section><section id="teach"></section><section id="imp"></section><section id="game"></section>
+</main><div id="mas" aria-live="polite"><button id="sur" class="m-happy" aria-label="Suri, your guide. Tap to hear the tip again"><svg viewBox="0 0 100 100" width="78" height="78" aria-hidden="true"><defs><radialGradient id="sg" cx=".5" cy=".35"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".6" stop-color="#FFB547"/><stop offset="1" stop-color="#FF8A3D"/></radialGradient></defs><g class="rr"><circle cx="50" cy="50" r="42" fill="none" stroke="#FFB547" stroke-width="9" stroke-dasharray="6 10.5" stroke-linecap="round"/></g><circle cx="50" cy="50" r="31" fill="url(#sg)"/><ellipse class="ey" cx="41" cy="46" rx="3.2" ry="4.4" fill="#2A1608"/><ellipse class="ey" cx="59" cy="46" rx="3.2" ry="4.4" fill="#2A1608"/><circle cx="34" cy="56" r="4" fill="#FF6B3D" opacity=".5"/><circle cx="66" cy="56" r="4" fill="#FF6B3D" opacity=".5"/><path class="mo mh" d="M42 55Q50 64 58 55" fill="none" stroke="#2A1608" stroke-width="3" stroke-linecap="round"/><path class="mo ms" d="M43 61Q50 54 57 61" fill="none" stroke="#2A1608" stroke-width="3" stroke-linecap="round"/><ellipse class="mo mw" cx="50" cy="59" rx="4" ry="5" fill="#7A2A12"/></svg></button><div id="bub" class="off"><span id="bt"></span></div></div>
 <script>
-const L=[
-{t:"Why access to education matters",b:"SDG 4 aims for inclusive and equitable quality education for all. Over 250 million children are still out of school, and many more learn without reliable internet or electricity.",f:"Barrier map: no power → no devices → no learning"},
-{t:"Offline-first design",b:"An offline-first app downloads content once and stores it on the device. Learning continues without a connection, and progress syncs later if a network appears.",f:"Flow: download once → study offline → sync when online"},
-{t:"Technology with a small footprint",b:"Every gigabyte streamed uses energy in data centres and networks. Compressed text lessons, caching and reused devices cut that footprint and extend device life, reducing e-waste.",f:"Chart idea: streaming vs offline pack energy use"}];
-const Q=[
-{q:"Which SDG focuses on quality education?",o:["SDG 3","SDG 4","SDG 7"],a:1},
-{q:"What is the main benefit of offline-first design?",o:["Learning works without internet","Faster video streaming","More ads"],a:0},
-{q:"Which choice reduces e-waste in schools?",o:["Buying new devices yearly","Reusing and refurbishing devices","Discarding old tablets"],a:1},
-{q:"Why does caching lessons cut emissions?",o:["It repeats downloads","It avoids repeated data transfer","It increases screen time"],a:1}];
-let S={read:[],best:null};
-try{const x=localStorage.getItem("edusolar");if(x)S=JSON.parse(x)}catch(e){}
-const save=()=>{try{localStorage.setItem("edusolar",JSON.stringify(S))}catch(e){}};
-const $=i=>document.getElementById(i);
-// tabs
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
- document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));
- if(b.dataset.t==="prog")prog();if(b.dataset.t==="quiz")quiz(0,0);});
-// lessons
-$("lessons").innerHTML=L.map((l,i)=>`<details data-i="${i}"><summary>${l.t}</summary><p>${l.b}</p><div class="fig">${l.f}</div></details>`).join("");
-document.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{const i=+d.dataset.i;if(d.open&&!S.read.includes(i)){S.read.push(i);save()}}));
-// quiz
-function quiz(i,s){
- if(i>=Q.length){if(S.best===null||s>S.best){S.best=s;save()}
-  $("qbody").innerHTML=`<p>You scored <b>${s} of ${Q.length}</b>.</p><button class="btn" id="again">Try again</button>`;$("again").onclick=()=>quiz(0,0);return}
- $("qh").textContent=`Question ${i+1} of ${Q.length}`;
- $("qbody").innerHTML=`<p>${Q[i].q}</p>`+Q[i].o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("");
- document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===Q[i].a;
-  document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===Q[i].a)x.classList.add("ok")});
-  if(!ok)b.classList.add("no");setTimeout(()=>quiz(i+1,s+(ok?1:0)),900)});}
-// progress
-function prog(){const n=S.read.length;$("pl").textContent=n;$("bl").style.width=n/3*100+"%";
- $("pq").textContent=S.best===null?"none yet":S.best+" of "+Q.length;$("bq").style.width=(S.best||0)/Q.length*100+"%"}
-$("reset").onclick=()=>{S={read:[],best:null};save();document.querySelectorAll("details").forEach(d=>d.open=false);prog()};
-// impact
-function imp(){const n=+$("n").value||0,h=+$("h").value||0,g=+$("gb").value||0,c=+$("co").value||0;
- const stream=n*h*36*g,pack=n*0.05,saved=Math.max(stream-pack,0),co=saved*c/1000;
- $("r1").textContent=saved>=1000?(saved/1000).toFixed(1)+" TB":Math.round(saved)+" GB";
- $("r2").textContent=co.toFixed(0)+" kg"}
-["n","h","gb","co"].forEach(i=>$(i).oninput=imp);imp();
-// connection + low data
-function net(){$("net").textContent=navigator.onLine?"Online: content cached on this device":"Offline: everything still works"}
-addEventListener("online",net);addEventListener("offline",net);net();
-$("low").onchange=e=>document.body.classList.toggle("low",e.target.checked);
+const T=[
+["Maths","Prime Time","A prime number has exactly two factors: 1 and itself. 2 is the only even prime. Numbers with more than two factors are composite.",[["Which is a prime number?",["9","7","15"],1],["The smallest prime number is?",["1","2","3"],1]],6],
+["Maths","Fractions","A fraction shows equal parts of a whole. To add fractions with the same denominator, add the numerators. To simplify, divide top and bottom by a common factor.",[["What is 1/4 + 2/4?",["3/8","3/4","2/4"],1],["Simplest form of 6/8?",["3/4","2/3","6/4"],0]],6],
+["Maths","Integers","Integers include negative numbers, zero and positive numbers. Subtracting a number is the same as adding its opposite. A negative times a negative is positive.",[["What is (−3) + 5?",["−2","2","8"],1],["What is (−4) × (−2)?",["−8","8","−6"],1]],7],
+["Maths","Simple Equations","An equation is balanced like a scale. Do the same operation on both sides until the unknown stands alone.",[["If x + 5 = 12, then x = ?",["7","17","6"],0],["If 2x − 3 = 7, then x = ?",["2","5","10"],1]],7],
+["Maths","Squares and Square Roots","A square number is a number multiplied by itself, like 5 × 5 = 25. The square root undoes squaring.",[["What is √144?",["14","12","72"],1],["What is 15²?",["225","30","150"],0]],8],
+["Maths","Linear Equations","A linear equation in one variable has the unknown only to the power 1. Transpose terms to the other side and change their sign to solve it.",[["Solve 3x + 2 = 11",["x = 3","x = 4","x = 5"],0],["Solve x/2 = 6",["x = 3","x = 12","x = 8"],1]],8],
+["Science","Components of Food","Carbohydrates and fats give energy, proteins help growth and repair, and vitamins and minerals protect the body. Lack of vitamin C causes scurvy.",[["Which nutrient helps the body grow and repair?",["Proteins","Water","Roughage"],0],["Lack of vitamin C causes?",["Rickets","Scurvy","Goitre"],1]],6],
+["Science","Light, Shadows and Reflections","Light travels in straight lines. An opaque object blocks light and forms a shadow. A transparent object, such as glass, lets light pass fully.",[["Which material is transparent?",["Wood","Glass","Brick"],1],["A shadow forms when light is blocked by an?",["Opaque object","Transparent object","Mirror only"],0]],6],
+["Science","Nutrition in Plants","Green plants make food by photosynthesis. Chlorophyll in leaves traps sunlight; the plant uses water and carbon dioxide and releases oxygen.",[["The green pigment in leaves is?",["Chlorophyll","Haemoglobin","Keratin"],0],["Which gas do plants release in photosynthesis?",["Oxygen","Carbon dioxide","Nitrogen"],0]],7],
+["Science","Heat","Heat moves by conduction (through solids), convection (in liquids and gases) and radiation (through space). Normal human body temperature is about 37 °C.",[["Heat reaches Earth from the Sun by?",["Conduction","Convection","Radiation"],2],["A metal spoon in hot tea gets hot by?",["Conduction","Radiation","Reflection"],0]],7],
+["Science","Force and Pressure","A force is a push or a pull. Pressure = force ÷ area, measured in pascals. The same force on a smaller area gives more pressure.",[["A sharp knife cuts easily because it has?",["Large area","Small area, high pressure","Less force"],1],["The unit of force is the?",["Newton","Joule","Pascal"],0]],8],
+["Science","Microorganisms","Microorganisms include bacteria, fungi, protozoa, algae and viruses. Yeast helps bread dough rise. Some microbes cause diseases such as malaria and cholera.",[["Which microorganism makes bread dough rise?",["Yeast","Virus","Algae"],0],["Malaria is spread by the female?",["Housefly","Anopheles mosquito","Cockroach"],1]],8],
+["SST","Locating Places on the Earth","The Equator is 0° latitude and divides the Earth into the Northern and Southern Hemispheres. The Prime Meridian is 0° longitude and passes through Greenwich.",[["Which line is 0° latitude?",["Equator","Prime Meridian","Tropic of Cancer"],0],["The Prime Meridian passes through?",["Delhi","Greenwich","Cairo"],1]],6],
+["SST","Motions of the Earth","Rotation on its axis gives day and night. Revolution around the Sun takes about 365¼ days and, with the tilt of the axis, causes seasons.",[["What causes day and night?",["Revolution","Rotation","Tides"],1],["One revolution takes about?",["24 hours","30 days","365¼ days"],2]],6],
+["SST","Our Environment","Environment has natural parts and human-made parts. Natural domains are the lithosphere (land), hydrosphere (water), atmosphere (air) and biosphere (living things).",[["The layer of gases around the Earth is the?",["Atmosphere","Lithosphere","Hydrosphere"],0],["The lithosphere is the?",["Water","Solid land","Air"],1]],7],
+["SST","Equality and Democracy","In India every citizen aged 18 or more can vote. This is called universal adult franchise. Equality means everyone is treated with equal dignity.",[["Minimum age to vote in India?",["16","18","21"],1],["One person, one vote is called?",["Universal adult franchise","Veto","Census"],0]],7],
+["SST","The Indian Constitution","The Constitution was adopted on 26 November 1949 and came into force on 26 January 1950, now celebrated as Republic Day. Dr B. R. Ambedkar chaired the Drafting Committee.",[["The Constitution came into force on?",["15 Aug 1947","26 Jan 1950","2 Oct 1949"],1],["Who chaired the Drafting Committee?",["B. R. Ambedkar","J. Nehru","S. Radhakrishnan"],0]],8],
+["SST","Resources","Resources are renewable (solar, wind, water) or non-renewable (coal, petroleum). Sustainable use means using resources so that future generations can also use them.",[["Which is a renewable resource?",["Coal","Solar energy","Petroleum"],1],["Coal is a?",["Non-renewable resource","Renewable resource","Human-made gas"],0]],8]
+];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
+let S={name:"",read:[],st:{},miss:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem("edusolar2")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("edusolar2",JSON.stringify(S))}catch(e){}};
+const pct=t=>{const s=S.st[t];return s&&s[0]?Math.round(s[1]/s[0]*100):null};
+const bar=(p,w)=>`<div class="bar${w?" w":""}"><span style="width:${p||0}%"></span></div>`;
+let Z=null;
+function learn(){let h="<h2>Lessons</h2><p class='mute'>NCERT-aligned. Read a lesson, then practise.</p>";
+ [6,7,8].forEach(c=>["Maths","Science","SST"].forEach(s=>{h+=`<h3>Class ${c} · ${s==="SST"?"Social Science":s}</h3>`;T.forEach((x,i)=>{if(x[0]===s&&x[4]===c)h+=`<details data-i="${i}"><summary>${x[1]}${S.read.includes(i)?" ✓":""}</summary><p>${x[2]}</p><button class="btn" data-a="prac" data-t="${i}">Practise this topic</button></details>`})}));
+ $("learn").innerHTML=h;document.querySelectorAll("#learn details").forEach(d=>d.addEventListener("toggle",()=>{const i=+d.dataset.i;if(d.open&&!S.read.includes(i)){S.read.push(i);save()}}))}
+function smart(){const o=T.map((_,i)=>i).sort((a,b)=>(pct(a)??-1)-(pct(b)??-1));let l=[];
+ for(const t of o){T[t][3].forEach((_,q)=>l.push({t,q,m:S.miss.includes(t+"-"+q)?0:1}));if(l.length>=5)break}
+ l.sort((a,b)=>a.m-b.m);return l.slice(0,5)}
+function pstart(){Z=null;let h="<h2>Practice</h2><button class='btn' data-a='smart'>Smart practice (recommended)</button><p class='mute'>Smart practice picks questions from your weakest topics first and repeats ones you missed.</p><h3>Or choose a topic</h3>";
+ T.forEach((x,i)=>h+=`<button class="btn ghost" data-a="prac" data-t="${i}">C${x[4]} · ${x[1]}</button>`);$("prac").innerHTML=h}
+function run(l){Z={l,i:0,s:0};q()}
+function q(){if(Z.i>=Z.l.length){say("Shabash! "+Z.s+" sawal sahi. Ab game khelo?","nav [data-t=game]","wow");const n=Z.l.length;$("prac").innerHTML=`<h2>Done</h2><p>You scored <b>${Z.s} of ${n}</b>.</p><button class="btn" data-a="smart">Smart practice again</button><button class="btn ghost" data-a="home">Back</button>`;return}
+ const c=Z.l[Z.i],x=T[c.t][3][c.q];
+ $("prac").innerHTML=`<p class="mute">${T[c.t][1]} · Question ${Z.i+1} of ${Z.l.length}</p><h2>${x[0]}</h2>`+x[1].map((o,k)=>`<button class="opt" data-a="ans" data-k="${k}">${o}</button>`).join("")}
+function ans(b){const c=Z.l[Z.i],x=T[c.t][3][c.q],k=+b.dataset.k,ok=k===x[2],key=c.t+"-"+c.q;
+ document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.k===x[2])o.classList.add("ok")});if(!ok)b.classList.add("no");
+ const s=S.st[c.t]||(S.st[c.t]=[0,0]);s[0]++;if(ok){s[1]++;Z.s++;S.miss=S.miss.filter(m=>m!==key)}else if(!S.miss.includes(key))S.miss.push(key);
+ save();say(ok?["Shabash! 🎉","Bilkul sahi!","Wah, genius! ⭐"][Z.i%3]:"Koi baat nahi, sahi jawab upar dikha hai. Agla pakka!",null,ok?"happy":"sad");setTimeout(()=>{Z.i++;q()},900)}
+function prog(){let a=0,c=0;for(const k in S.st){a+=S.st[k][0];c+=S.st[k][1]}
+ const nx=T.map((_,i)=>i).sort((x,y)=>(pct(x)??-1)-(pct(y)??-1))[0];
+ let h=`<h2>Your progress</h2><label for="nm">Your name</label><input type="text" id="nm" value="${esc(S.name)}" maxlength="30">
+ <p style="margin-top:12px">Lessons read: <b>${S.read.length}</b> of ${T.length} · Questions answered: <b>${a}</b> · Accuracy: <b>${a?Math.round(c/a*100):0}%</b></p>
+ <div class="call">Recommended next: <b>${T[nx][1]}</b></div>`;
+ T.forEach((x,i)=>{const p=pct(i);h+=`<div>${x[1]} <span class="mute">${p===null?"not started":p+"%"}</span></div>${bar(p,p!==null&&p<50)}`});
+ h+=`<h3>Share with your teacher</h3><p class="mute">Copy this code and send it to your teacher. It works without internet.</p><textarea id="code" readonly>${enc({n:S.name||"Student",m:S.st})}</textarea><button class="btn" data-a="copy">Copy code</button><button class="btn ghost" data-a="reset">Reset progress</button>`;
+ $("prog").innerHTML=h;$("nm").oninput=e=>{S.name=e.target.value;save();$("code").value=enc({n:S.name||"Student",m:S.st})}}
+function teach(){$("teach").innerHTML=`<h2>Teacher dashboard</h2><p class="mute">Paste one student progress code per line. Everything runs on this device.</p><textarea id="codes" placeholder="Paste codes here"></textarea><button class="btn" data-a="an">Analyse class</button><button class="btn ghost" data-a="demo">Load demo class</button><div id="out"></div>`}
+function demo(){const D=[["Aarav",[3,2,1,3,2,3,0,2]],["Diya",[2,3,3,3,2,2,1,3]],["Kabir",[1,1,0,2,1,2,0,1]],["Meera",[3,3,2,3,3,3,2,3]],["Rohan",[2,1,1,2,1,1,0,1]]];
+ $("codes").value=D.map(d=>{const m={};d[1].forEach((v,i)=>m[i]=[3,v]);return enc({n:d[0],m})}).join("\n");an()}
+function an(){let rows=[];try{rows=$("codes").value.split("\n").filter(x=>x.trim()).map(dec)}catch(e){$("out").innerHTML="<p>One of the codes is not valid. Check and try again.</p>";return}
+ if(!rows.length){$("out").innerHTML="<p>Paste at least one code.</p>";return}
+ const st=rows.map(r=>{let a=0,c=0;for(const k in r.m){a+=r.m[k][0];c+=r.m[k][1]}return{n:r.n,p:a?Math.round(c/a*100):0}});
+ const av=T.map((_,t)=>{let a=0,c=0;rows.forEach(r=>{if(r.m[t]){a+=r.m[t][0];c+=r.m[t][1]}});return a?Math.round(c/a*100):null});
+ const wk=av.map((p,i)=>[p,i]).filter(x=>x[0]!==null).sort((a,b)=>a[0]-b[0])[0];
+ let h=`<h3>${rows.length} students</h3>`;
+ if(wk)h+=`<div class="call">Focus topic for the class: <b>${T[wk[1]][1]}</b> (${wk[0]}% correct)</div>`;
+ av.forEach((p,i)=>h+=`<div>${T[i][1]} <span class="mute">${p===null?"no data":p+"%"}</span></div>${bar(p,p!==null&&p<50)}`);
+ const low=st.filter(s=>s.p<50);
+ h+=`<h3>Students needing support</h3><p>${low.length?low.map(s=>esc(s.n)+" ("+s.p+"%)").join(", "):"None below 50%"}</p><table><tr><th>Student</th><th>Overall</th></tr>${st.map(s=>`<tr><td>${esc(s.n)}</td><td>${s.p}%</td></tr>`).join("")}</table>`;
+ $("out").innerHTML=h}
+function imp(){$("imp").innerHTML=`<h2>Impact calculator</h2><p class="mute">Streaming video lessons versus one offline lesson pack. Values are estimates; change them for your school.</p>
+ <label for="n">Students</label><input type="number" id="n" value="40" min="1"><label for="h">Learning hours per student per week</label><input type="number" id="h" value="5" min="1">
+ <label for="gb">Video data per hour (GB)</label><input type="number" id="gb" value="0.5" step="0.1" min="0.1"><label for="co">CO₂e per GB (g)</label><input type="number" id="co" value="55" min="1">
+ <div class="res"><div><b id="r1"></b>data saved per year</div><div><b id="r2"></b>CO₂e avoided per year</div></div>
+ <p class="mute" style="margin-top:12px">Assumes a 36-week year and a 0.05 GB lesson pack per student. <span id="ms"></span></p>`;
+ const f=()=>{const n=+$("n").value||0,h=+$("h").value||0,g=+$("gb").value||0,c=+$("co").value||0,s=Math.max(n*h*36*g-n*.05,0);
+  $("r1").textContent=s>=1000?(s/1000).toFixed(1)+" TB":Math.round(s)+" GB";$("r2").textContent=Math.round(s*c/1000)+" kg"};
+ ["n","h","gb","co"].forEach(i=>$(i).oninput=f);f();
+ const kb=Math.round(new Blob([document.documentElement.outerHTML]).size/1024);$("ms").textContent="Measured: this whole app is about "+kb+" KB."}
+let G={};
+const gh=()=>{$("game").innerHTML=`<h2>☀️ Sun Dash</h2><p>Charge the solar battery in 30 seconds. Each correct answer adds power and streaks add bonus power. Questions come from every class and subject.</p><p class="mute">Best score: <b>${S.best||0}</b></p><button class="btn" data-a="gs">Start</button>`};
+function gs(){clearInterval(G.iv);const iv=setInterval(()=>{G.t--;if(G.t<=0)gend();else{const e=$("gt");if(e)e.textContent=G.t}},1000);G={t:30,s:0,k:0,n:0,c:0,iv};gq()}
+function gq(){const t=Math.floor(Math.random()*T.length),q=Math.floor(Math.random()*T[t][3].length),x=T[t][3][q];G.cur={t,q};
+ $("game").innerHTML=`<div class="status"><span>⏱ <b id="gt">${G.t}</b>s</span><span>🔥 Streak ${G.k}</span><span>⚡ ${G.s}</span></div>${bar(Math.min(G.s,100))}<p class="mute">Class ${T[t][4]} · ${T[t][1]}</p><h2>${x[0]}</h2>`+x[1].map((o,k)=>`<button class="opt" data-a="gans" data-k="${k}">${o}</button>`).join("")}
+function gans(b){if(G.t<=0)return;const{t,q}=G.cur,x=T[t][3][q],ok=+b.dataset.k===x[2];
+ document.querySelectorAll("#game .opt").forEach(o=>{o.disabled=true;if(+o.dataset.k===x[2])o.classList.add("ok")});if(!ok)b.classList.add("no");
+ const s=S.st[t]||(S.st[t]=[0,0]);s[0]++;G.n++;if(ok){s[1]++;G.c++;G.s+=10+2*Math.min(G.k,5);G.k++;if(G.k%3===0)say("Streak "+G.k+"! Kamaal kar diya! 🔥",null,"wow")}else{G.k=0;say("Oho! Koi baat nahi, agla sahi karo!",null,"sad")}save();setTimeout(()=>{if(G.t>0)gq()},600)}
+function gend(){clearInterval(G.iv);G.t=0;const nb=G.s>(S.best||0);if(nb)S.best=G.s;save();
+ $("game").innerHTML=`<h2>Time up!</h2><p>Power charged: <b>${G.s}</b> · Correct: <b>${G.c} of ${G.n}</b></p>${bar(Math.min(G.s,100))}<p>${nb?"🎉 New best score!":"Best: "+(S.best||0)}</p><button class="btn" data-a="gs">Play again</button>`;say("Time up! "+G.s+" power charge hui. "+(nb?"Naya record! 🏆":"Dobara try karo!"),"[data-a=gs]",nb?"wow":"happy")}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+function show(t){document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===t));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));
+ clearInterval(G.iv);({learn,prac:pstart,game:gh,prog,teach,imp})[t]();tip(t);cut();reveal()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+ if(a==="prac"){show("prac");const t=+b.dataset.t;run(T[t][3].map((_,i)=>({t,q:i})));say(DH,null,"happy")}
+ else if(a==="smart"){run(smart());say(DH,null,"happy")}else if(a==="home"){pstart();tip("prac")}else if(a==="gs"){gs();say("Jaldi jaldi! ⏱",null,"wow")}else if(a==="gans")gans(b);else if(a==="ans")ans(b);else if(a==="an")an();else if(a==="demo")demo();
+ else if(a==="copy"){const c=$("code");c.select();try{navigator.clipboard.writeText(c.value)}catch(x){}b.textContent="Copied"}
+ else if(a==="reset"){S={name:S.name,read:[],st:{},miss:[]};save();prog()}});
+function net(){$("net").textContent=navigator.onLine?"Online: lessons saved on this device":"Offline: everything still works";$("sz").textContent=Math.round(new Blob([document.documentElement.outerHTML]).size/1024)+" KB app"}
+addEventListener("online",net);addEventListener("offline",net);net();learn();
+const root=document.documentElement;let tk=0,ro;
+const sp=()=>{tk=0;root.style.setProperty("--p",Math.min(scrollY/900,1).toFixed(3))};
+addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(sp)},{passive:true});sp();
+const cut=()=>{root.classList.remove("cut");void root.offsetWidth;root.classList.add("cut")};
+function reveal(){const els=document.querySelectorAll("section.on>*");if(ro)ro.disconnect();
+ if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
+ ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");ro.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});
+ els.forEach(e=>{e.classList.add("rv");ro.observe(e)})}
+reveal();setTimeout(()=>root.classList.remove("lb"),2600);
+const DH="Dhyan se padho aur sahi option chuno!";
+const TP={learn:["Kisi chapter par tap karke padho. Phir Practise dabana!","#learn summary"],prac:["Smart practice dabao. Main tumhare weak topics se sawal dunga!","[data-a=smart]"],game:["Sun Dash: 30 second mein zyada se zyada sahi jawab do. Start dabao!","[data-a=gs]"],prog:["Pehle apna naam likho. Phir code teacher ko bhejo!","#nm"],teach:["Teacher ji, Load demo class dabake dekhiye!","[data-a=demo]"],imp:["Numbers badalke dekho, kitna data bachta hai!","#n"]};
+let last,ht;
+const clearHint=()=>document.querySelectorAll(".hint").forEach(x=>x.classList.remove("hint"));
+function say(t,sel,m){last=[t,sel,m];const b=$("bub"),s=$("sur");$("bt").textContent=t;b.classList.remove("off","pop");void b.offsetWidth;b.classList.add("pop");
+ s.className="m-"+(m||"happy");void s.offsetWidth;s.classList.add("jump");clearHint();clearTimeout(ht);
+ if(sel){const e=document.querySelector(sel);if(e){e.classList.add("hint");const r=e.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-140)e.scrollIntoView({block:"center",behavior:"smooth"})}}
+ ht=setTimeout(()=>b.classList.add("off"),sel?14000:4500)}
+const tip=t=>say(TP[t][0],TP[t][1],"happy");
+$("sur").onclick=()=>last&&say(...last);
+document.addEventListener("click",e=>{if(e.target.closest("#sur"))return;clearHint();if(e.target.closest(".hin .btn"))setTimeout(()=>tip("learn"),700)},true);
+setTimeout(()=>say("Namaste! Main Suri hoon ☀️ Chalo shuru karein: yahan tap karo!",".hin .btn","wow"),2800);
 </script></body></html>
