@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EduSolar Offline</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F8F7;--card:#fff;--ink:#1B2430;--mute:#5B6773;--line:#D9E0DD;--sun:#F2B33D;--leaf:#2E7D5B;--navy:#243447;--bad:#B3402F;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A22;--card:#1B2530;--ink:#EAF0EE;--mute:#9AA8B2;--line:#2C3A46;--navy:#EAF0EE;--leaf:#5CC596;--bad:#F08A78}}
+:root[data-theme="dark"]{--bg:#121A22;--card:#1B2530;--ink:#EAF0EE;--mute:#9AA8B2;--line:#2C3A46;--navy:#EAF0EE;--leaf:#5CC596;--bad:#F08A78}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:30px;line-height:1.15;margin:4px 0 6px;color:var(--navy)}h2{font-size:21px;margin:0 0 8px;color:var(--navy)}
+p{margin:0 0 10px}.mute{color:var(--mute);font-size:15px}
+.sun{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sun i{width:34px;height:34px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px rgba(242,179,61,.25)}
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--leaf);border-radius:10px;padding:8px 12px;margin:12px 0;font-size:15px}
+nav{display:flex;gap:6px;overflow-x:auto;margin:14px 0}
+nav button{flex:1;min-width:84px;padding:10px 8px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+section.on{display:block}
+details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
+summary{font-weight:700;cursor:pointer}
+.fig{background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px;margin:8px 0;font-size:14px}
+body.low .fig{display:none}
+.btn{background:var(--navy);color:var(--bg);border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--leaf);background:rgba(46,125,91,.15)}.opt.no{border-color:var(--bad);background:rgba(179,64,47,.12)}
+label{display:block;font-weight:700;margin-top:10px}
+input[type=number]{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.res div{border-left:4px solid var(--sun);padding:4px 10px}.res b{display:block;font-size:24px;color:var(--leaf)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 12px}.bar span{display:block;height:100%;background:var(--leaf);width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+</style></head><body><main>
+<div class="sun"><i aria-hidden="true"></i><span class="mute">SDG 4: Quality Education</span></div>
+<h1>EduSolar Offline</h1>
+<p class="mute">Lessons, quizzes and progress that keep working without internet, on a solar-charged phone or tablet.</p>
+<div class="status"><span id="net">Checking connection…</span><label style="margin:0;font-weight:400"><input type="checkbox" id="low"> Low-data mode</label></div>
+<nav role="tablist"><button role="tab" data-t="learn" aria-selected="true">Lessons</button><button role="tab" data-t="quiz" aria-selected="false">Quiz</button><button role="tab" data-t="prog" aria-selected="false">Progress</button><button role="tab" data-t="impact" aria-selected="false">Impact</button></nav>
+
+<section id="learn" class="on"><h2>Lesson pack</h2><p class="mute">Open a lesson to mark it as read.</p><div id="lessons"></div></section>
+
+<section id="quiz"><h2 id="qh">Quiz</h2><div id="qbody"></div></section>
+
+<section id="prog"><h2>Your progress</h2>
+<p>Lessons read: <b id="pl">0</b> of 3</p><div class="bar"><span id="bl"></span></div>
+<p>Best quiz score: <b id="pq">none yet</b></p><div class="bar"><span id="bq"></span></div>
+<p class="mute">Saved on this device only, so it works with no internet.</p>
+<div class="row"><button class="btn ghost" id="reset">Reset progress</button></div></section>
+
+<section id="impact"><h2>Impact calculator</h2>
+<p class="mute">Compares streaming video lessons with one offline lesson pack. Values are estimates; change them to match your school.</p>
+<label for="n">Students</label><input type="number" id="n" value="40" min="1">
+<label for="h">Learning hours per student per week</label><input type="number" id="h" value="5" min="1">
+<label for="gb">Video data per hour (GB)</label><input type="number" id="gb" value="0.5" step="0.1" min="0.1">
+<label for="co">CO₂e per GB transferred (g)</label><input type="number" id="co" value="55" min="1">
+<div class="res"><div><b id="r1">–</b>data saved per year</div><div><b id="r2">–</b>CO₂e avoided per year</div></div>
+<p class="mute" style="margin-top:12px">Assumes a 36-week school year and a one-time 0.05 GB lesson pack per student.</p></section>
+</main>
+<script>
+const L=[
+{t:"Why access to education matters",b:"SDG 4 aims for inclusive and equitable quality education for all. Over 250 million children are still out of school, and many more learn without reliable internet or electricity.",f:"Barrier map: no power → no devices → no learning"},
+{t:"Offline-first design",b:"An offline-first app downloads content once and stores it on the device. Learning continues without a connection, and progress syncs later if a network appears.",f:"Flow: download once → study offline → sync when online"},
+{t:"Technology with a small footprint",b:"Every gigabyte streamed uses energy in data centres and networks. Compressed text lessons, caching and reused devices cut that footprint and extend device life, reducing e-waste.",f:"Chart idea: streaming vs offline pack energy use"}];
+const Q=[
+{q:"Which SDG focuses on quality education?",o:["SDG 3","SDG 4","SDG 7"],a:1},
+{q:"What is the main benefit of offline-first design?",o:["Learning works without internet","Faster video streaming","More ads"],a:0},
+{q:"Which choice reduces e-waste in schools?",o:["Buying new devices yearly","Reusing and refurbishing devices","Discarding old tablets"],a:1},
+{q:"Why does caching lessons cut emissions?",o:["It repeats downloads","It avoids repeated data transfer","It increases screen time"],a:1}];
+let S={read:[],best:null};
+try{const x=localStorage.getItem("edusolar");if(x)S=JSON.parse(x)}catch(e){}
+const save=()=>{try{localStorage.setItem("edusolar",JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+// tabs
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));
+ if(b.dataset.t==="prog")prog();if(b.dataset.t==="quiz")quiz(0,0);});
+// lessons
+$("lessons").innerHTML=L.map((l,i)=>`<details data-i="${i}"><summary>${l.t}</summary><p>${l.b}</p><div class="fig">${l.f}</div></details>`).join("");
+document.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{const i=+d.dataset.i;if(d.open&&!S.read.includes(i)){S.read.push(i);save()}}));
+// quiz
+function quiz(i,s){
+ if(i>=Q.length){if(S.best===null||s>S.best){S.best=s;save()}
+  $("qbody").innerHTML=`<p>You scored <b>${s} of ${Q.length}</b>.</p><button class="btn" id="again">Try again</button>`;$("again").onclick=()=>quiz(0,0);return}
+ $("qh").textContent=`Question ${i+1} of ${Q.length}`;
+ $("qbody").innerHTML=`<p>${Q[i].q}</p>`+Q[i].o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("");
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===Q[i].a;
+  document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===Q[i].a)x.classList.add("ok")});
+  if(!ok)b.classList.add("no");setTimeout(()=>quiz(i+1,s+(ok?1:0)),900)});}
+// progress
+function prog(){const n=S.read.length;$("pl").textContent=n;$("bl").style.width=n/3*100+"%";
+ $("pq").textContent=S.best===null?"none yet":S.best+" of "+Q.length;$("bq").style.width=(S.best||0)/Q.length*100+"%"}
+$("reset").onclick=()=>{S={read:[],best:null};save();document.querySelectorAll("details").forEach(d=>d.open=false);prog()};
+// impact
+function imp(){const n=+$("n").value||0,h=+$("h").value||0,g=+$("gb").value||0,c=+$("co").value||0;
+ const stream=n*h*36*g,pack=n*0.05,saved=Math.max(stream-pack,0),co=saved*c/1000;
+ $("r1").textContent=saved>=1000?(saved/1000).toFixed(1)+" TB":Math.round(saved)+" GB";
+ $("r2").textContent=co.toFixed(0)+" kg"}
+["n","h","gb","co"].forEach(i=>$(i).oninput=imp);imp();
+// connection + low data
+function net(){$("net").textContent=navigator.onLine?"Online: content cached on this device":"Offline: everything still works"}
+addEventListener("online",net);addEventListener("offline",net);net();
+$("low").onchange=e=>document.body.classList.toggle("low",e.target.checked);
+</script></body></html>
